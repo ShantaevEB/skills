@@ -1,4 +1,4 @@
-# Codex and Claude Skills
+# Skills for AI Agents
 
 A collection of reusable skills. Each skill lives in its own folder with instructions, documentation, and usage examples.
 
@@ -9,10 +9,13 @@ A collection of reusable skills. Each skill lives in its own folder with instruc
 | Skill | Description |
 | --- | --- |
 | [CEO Review](ceo-review/README.md) | Tough, constructive reviews of ideas, results, and reports from a CEO's perspective: business value, strategy, risks, scalability, and clarity. |
+| [Shantaev Design](shantaevdesign/README.md) | Presentations and Word reports in one minimalist Apple-inspired style: ready-made building blocks, samples, PDF export, and a visual check. For any AI agent, macOS and Windows. Instructions in Russian. |
 
 ## Install a skill
 
-Ask Codex to install the skill using `$skill-installer`. For example:
+Copy the skill folder to the place where your AI agent keeps its skills. For Claude Code, that is `~/.claude/skills`.
+
+In Codex, you can use `$skill-installer`:
 
 ```text
 $skill-installer install ceo-review from https://github.com/ShantaevEB/skills/tree/main/ceo-review
@@ -34,12 +37,17 @@ README.md             Skill catalog and installation guide
 README.ru.md          Russian documentation
 ceo-review/
   README.md           Description, installation, and examples
-  SKILL.md            Instructions for Codex
+  SKILL.md            Skill instructions
   agents/openai.yaml  Display name and description in the Codex UI
+shantaevdesign/
+  README.md           Description, requirements, installation, and examples
+  SKILL.md            Skill instructions (in Russian)
+  preview/            Sample images for the README
+  scripts/            Building blocks, samples, and PDF export
 ```
 
 ## Add a skill
 
-Create a separate folder with a short name in `lowercase-with-hyphens` format. The required file is `SKILL.md`, with `name` and `description` in its YAML frontmatter and instructions for Codex in the body.
+Create a separate folder with a short name in `lowercase-with-hyphens` format. The required file is `SKILL.md`, with `name` and `description` in its YAML frontmatter and instructions for the agent in the body.
 
 Add a README covering the skill's purpose, installation, and an example invocation, then add it to the table above. Include `agents/` metadata, scripts, references, and assets only as needed.
